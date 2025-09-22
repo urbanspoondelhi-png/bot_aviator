@@ -1,0 +1,149 @@
+🛩️ SIMPLE AVIATOR BOT - HINDI VERSION
+Ye bot bilkul clear batayega ki plane kitne x pe rokna hai!
+============================================================
+
+📊 Data load kar rahe hain...
+✅ Data ready hai!
+
+🚀 SIMPLE AVIATOR BOT
+========================================
+1. 🎯 Ek Prediction Do (Single)
+2. 🔄 Continuous Predictions
+3. 🚪 Exit
+========================================
+Apna choice enter karo (1/2/3): 1
+
+============================================================
+🛩️ AVIATOR PLANE PREDICTION 🛩️
+============================================================
+🎯 ANSWER: PLANE KO 2.8x PE ROK DO!
+🚨 IMPORTANT: 2.8x se pehle cashout kar dena!
+============================================================
+🟡 STRATEGY: Safe play - thoda wait kar sakte ho
+💡 TIP: 2.8x tak wait karo, phir cashout
+
+📊 Confidence: 73%
+📈 Pattern: Expect higher multiplier soon
+
+⏰ EXACT TIMING:
+   1. Game start hone ka wait karo
+   2. Multiplier 2.8x dikhte hi CASHOUT button daba do
+   3. Late mat karna - 2.8x ke baad risky hai!
+
+📝 Actual result kya aya? (optional)
+Result enter karo (ya Enter dabao skip karne ke liye): 3.45
+
+✅ Result 3.45x add kar diya!
+
+----------------------------------------
+Aur prediction chahiye? (y/n): y
+
+============================================================
+🛩️ AVIATOR PLANE PREDICTION 🛩️
+============================================================
+🎯 ANSWER: PLANE KO 3.2x PE ROK DO!
+🚨 IMPORTANT: 3.2x se pehle cashout kar dena!
+============================================================
+🟠 STRATEGY: Medium risk - careful rehna
+💡 TIP: 3.2x se pehle ready rehna cashout ke liye
+
+📊 Confidence: 68%
+📈 Pattern: Normal distribution pattern
+
+⏰ EXACT TIMING:
+   1. Game start hone ka wait karo
+   2. Multiplier 3.2x dikhte hi CASHOUT button daba do
+   3. Late mat karna - 3.2x ke baad risky hai!
+
+========================================
+
+CONTINUOUS MODE EXAMPLE:
+========================================
+
+🚀 CONTINUOUS PREDICTION MODE
+Har round ke liye clear instruction milega!
+Ctrl+C dabao to stop karne ke liye
+
+========================🎮 ROUND 1========================
+
+============================================================
+🛩️ AVIATOR PLANE PREDICTION 🛩️
+============================================================
+🎯 ANSWER: PLANE KO 2.5x PE ROK DO!
+🚨 IMPORTANT: 2.5x se pehle cashout kar dena!
+============================================================
+🟡 STRATEGY: Safe play - thoda wait kar sakte ho
+💡 TIP: 2.5x tak wait karo, phir cashout
+
+📊 Confidence: 71%
+📈 Pattern: High frequency low multipliers detected
+
+⏰ EXACT TIMING:
+   1. Game start hone ka wait karo
+   2. Multiplier 2.5x dikhte hi CASHOUT button daba do
+   3. Late mat karna - 2.5x ke baad risky hai!
+
+⏳ Round 1 start hone ka wait...
+   3...
+   2...
+   1...
+
+🎯 ACTUAL RESULT: 3.67x
+✅ PREDICTION SUCCESS! Paisa bach gaya! 🎉
+📊 Current Accuracy: 100% (1/1)
+
+⏭️ Next round ki preparation...
+
+========================🎮 ROUND 2========================
+
+============================================================
+🛩️ AVIATOR PLANE PREDICTION 🛩️
+============================================================
+🎯 ANSWER: PLANE KO 1.9x PE ROK DO!
+🚨 IMPORTANT: 1.9x se pehle cashout kar dena!
+============================================================
+🟢 STRATEGY: Bahut safe play - jaldi cashout karo
+💡 TIP: 1.9x dikhte hi turant button daba do
+
+📊 Confidence: 82%
+📈 Pattern: Expect higher multiplier soon
+
+⏰ EXACT TIMING:
+   1. Game start hone ka wait karo
+   2. Multiplier 1.9x dikhte hi CASHOUT button daba do
+   3. Late mat karna - 1.9x ke baad risky hai!
+
+⏳ Round 2 start hone ka wait...
+   3...
+   2...
+   1...
+
+🎯 ACTUAL RESULT: 1.45x
+❌ PREDICTION FAILED! Plane crash ho gaya 😔
+📊 Current Accuracy: 50% (1/2)
+
+========================================
+KEY FEATURES:
+========================================
+
+✅ CLEAR INSTRUCTIONS: "PLANE KO 2.8x PE ROK DO!"
+✅ TIMING GUIDANCE: "2.8x dikhte hi CASHOUT button daba do"
+✅ RISK LEVELS: Safe/Medium/Risky with color coding
+✅ EXACT CASHOUT POINT: No confusion about when to stop
+✅ HINDI LANGUAGE: Easy to understand
+✅ CONFIDENCE LEVELS: How sure the bot is
+✅ STRATEGY TIPS: Safe play vs risky play guidance
+
+========================================
+HOW TO USE:
+========================================
+
+1. Install Python from python.org
+2. Double-click "run_hindi_bot.bat"
+3. Choose option 1 for single prediction
+4. Bot will tell you: "PLANE KO 2.8x PE ROK DO!"
+5. Go to aviator game and wait for 2.8x
+6. Click CASHOUT when you see 2.8x
+7. Enter the actual result to improve accuracy
+
+THAT'S IT! Ab confusion nahi hoga ki plane kitne x pe rokna hai!

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Ace Aviator Bot - Offline Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .demo-notice {
+            background: rgba(255, 193, 7, 0.2);
+            border: 2px solid rgba(255, 193, 7, 0.5);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .prediction-card {
+            grid-column: span 2;
+        }
+
+        .prediction-display {
+            background: rgba(0, 255, 0, 0.1);
+            border: 2px solid rgba(0, 255, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .prediction-range {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00ff88;
+            margin-bottom: 10px;
+        }
+
+        .suggestion {
+            font-size: 1.5rem;
+            color: #ffdd00;
+            margin-bottom: 10px;
+        }
+
+        .confidence {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00ff88;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #00ff88, #00cc6a);
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            margin-bottom: 5px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+        }
+
+        .multiplier {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .multiplier.low { color: #ff6b6b; }
+        .multiplier.medium { color: #ffd93d; }
+        .multiplier.high { color: #6bcf7f; }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .instructions {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .instructions h3 {
+            color: #00ff88;
+            margin-bottom: 15px;
+        }
+
+        .instructions ul {
+            list-style-position: inside;
+            line-height: 1.6;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .prediction-card {
+                grid-column: span 1;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Ace Aviator Bot</h1>
+            <p>Advanced Aviator Game Prediction System - Offline Demo</p>
+        </div>
+
+        <div class="demo-notice">
+            <h3>⚠️ Offline Demo Mode</h3>
+            <p>This is a demonstration of the prediction interface. For live predictions, install Python and run the actual bot.</p>
+        </div>
+
+        <div class="dashboard">
+            <!-- Prediction Card -->
+            <div class="card prediction-card">
+                <h2>🔮 Next Round Prediction</h2>
+                <div class="prediction-display">
+                    <div class="prediction-range" id="prediction-range">2.5x - 8.0x</div>
+                    <div class="suggestion" id="suggestion">💰 Cashout at: 3.5x</div>
+                    <div class="confidence" id="confidence">⚡ Confidence: 72.5% | 🚨 Risk: MEDIUM</div>
+                </div>
+                <div id="prediction-details">
+                    <div style="margin-top: 15px; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 8px;">
+                        <strong>📈 Pattern Analysis:</strong><br>
+                        • Average: 2.34x<br>
+                        • Low (&lt;2x): 12/20<br>
+                        • Medium (2-5x): 6/20<br>
+                        • High (&gt;5x): 2/20<br>
+                        • Recommendation: Expect higher multiplier soon
+                    </div>
+                </div>
+                <div class="controls">
+                    <button class="btn btn-primary" onclick="generateNewPrediction()">
+                        🔄 Generate New Prediction
+                    </button>
+                    <button class="btn" onclick="simulateRound()">
+                        🎮 Simulate Round
+                    </button>
+                </div>
+            </div>
+
+            <!-- Statistics Card -->
+            <div class="card">
+                <h2>📊 Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="games-analyzed">45</div>
+                        <div class="stat-label">Games Analyzed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="predictions-made">12</div>
+                        <div class="stat-label">Predictions Made</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="accuracy">67%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="correct-predictions">8</div>
+                        <div class="stat-label">Correct Predictions</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Card -->
+            <div class="card">
+                <h2>📋 Recent History</h2>
+                <div id="history-list">
+                    <div class="history-item">
+                        <span>#1</span>
+                        <span class="multiplier medium">3.45x</span>
+                        <span style="font-size: 0.8rem; opacity: 0.7;">2 min ago</span>
+                    </div>
+                    <div class="history-item">
+                        <span>#2</span>
+                        <span class="multiplier low">1.89x</span>
+                        <span style="font-size: 0.8rem; opacity: 0.7;">4 min ago</span>
+                    </div>
+                    <div class="history-item">
+                        <span>#3</span>
+                        <span class="multiplier high">7.23x</span>
+                        <span style="font-size: 0.8rem; opacity: 0.7;">6 min ago</span>
+                    </div>
+                    <div class="history-item">
+                        <span>#4</span>
+                        <span class="multiplier medium">2.67x</span>
+                        <span style="font-size: 0.8rem; opacity: 0.7;">8 min ago</span>
+                    </div>
+                    <div class="history-item">
+                        <span>#5</span>
+                        <span class="multiplier low">1.45x</span>
+                        <span style="font-size: 0.8rem; opacity: 0.7;">10 min ago</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instructions Card -->
+            <div class="card">
+                <h2>🚀 How to Get Started</h2>
+                <div class="instructions">
+                    <h3>🔧 Installation Steps:</h3>
+                    <ul>
+                        <li><strong>Install Python:</strong> Download from <a href="https://python.org" style="color: #00ff88;">python.org</a></li>
+                        <li><strong>Run the bot:</strong> Double-click <code>run_bot.bat</code></li>
+                        <li><strong>Choose interface:</strong> CLI or Web version</li>
+                        <li><strong>Start predicting:</strong> Add game results to improve accuracy</li>
+                    </ul>
+                    
+                    <h3 style="margin-top: 20px;">📊 Features:</h3>
+                    <ul>
+                        <li>🔮 Smart pattern analysis</li>
+                        <li>📈 Real-time accuracy tracking</li>
+                        <li>🎯 Risk-based recommendations</li>
+                        <li>📱 Mobile-friendly interface</li>
+                        <li>⚡ Auto-refresh predictions</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample prediction data
+        const samplePredictions = [
+            {
+                range: "2.5x - 8.0x",
+                cashout: 3.5,
+                confidence: 72.5,
+                risk: "MEDIUM",
+                pattern: "High frequency low multipliers detected"
+            },
+            {
+                range: "1.5x - 4.0x",
+                cashout: 2.2,
+                confidence: 58.3,
+                risk: "LOW",
+                pattern: "Normal distribution pattern"
+            },
+            {
+                range: "1.2x - 15.0x",
+                cashout: 2.8,
+                confidence: 45.2,
+                risk: "HIGH",
+                pattern: "High volatility detected"
+            },
+            {
+                range: "3.0x - 10.0x",
+                cashout: 4.2,
+                confidence: 68.7,
+                risk: "MEDIUM",
+                pattern: "Upward trend identified"
+            }
+        ];
+
+        let currentPredictionIndex = 0;
+        let gamesAnalyzed = 45;
+        let predictionsMade = 12;
+        let correctPredictions = 8;
+
+        function generateNewPrediction() {
+            // Show loading
+            document.getElementById('prediction-range').innerHTML = '<div class="loading"></div>';
+            
+            setTimeout(() => {
+                currentPredictionIndex = (currentPredictionIndex + 1) % samplePredictions.length;
+                const prediction = samplePredictions[currentPredictionIndex];
+                
+                document.getElementById('prediction-range').textContent = prediction.range;
+                document.getElementById('suggestion').textContent = `💰 Cashout at: ${prediction.cashout}x`;
+                document.getElementById('confidence').textContent = `⚡ Confidence: ${prediction.confidence}% | 🚨 Risk: ${prediction.risk}`;
+                
+                // Update pattern analysis
+                const avgMultiplier = (Math.random() * 2 + 1.5).toFixed(2);
+                const lowCount = Math.floor(Math.random() * 10 + 8);
+                const mediumCount = Math.floor(Math.random() * 8 + 4);
+                const highCount = 20 - lowCount - mediumCount;
+                
+                document.getElementById('prediction-details').innerHTML = `
+                    <div style="margin-top: 15px; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 8px;">
+                        <strong>📈 Pattern Analysis:</strong><br>
+                        • Average: ${avgMultiplier}x<br>
+                        • Low (&lt;2x): ${lowCount}/20<br>
+                        • Medium (2-5x): ${mediumCount}/20<br>
+                        • High (&gt;5x): ${highCount}/20<br>
+                        • Recommendation: ${prediction.pattern}
+                    </div>
+                `;
+            }, 1000);
+        }
+
+        function simulateRound() {
+            // Generate random result
+            const rand = Math.random();
+            let result;
+            if (rand < 0.4) {
+                result = (Math.random() * 1.5 + 1.0).toFixed(2);
+            } else if (rand < 0.8) {
+                result = (Math.random() * 3.5 + 2.0).toFixed(2);
+            } else {
+                result = (Math.random() * 15 + 5.0).toFixed(2);
+            }
+
+            // Update statistics
+            gamesAnalyzed++;
+            predictionsMade++;
+            
+            // Check if prediction was correct (simplified)
+            const currentCashout = parseFloat(document.getElementById('suggestion').textContent.match(/[\d.]+/)[0]);
+            if (currentCashout <= parseFloat(result)) {
+                correctPredictions++;
+                alert(`🎯 Round Result: ${result}x\n✅ Prediction SUCCESS! 🎉`);
+            } else {
+                alert(`🎯 Round Result: ${result}x\n❌ Prediction FAILED 😔`);
+            }
+
+            // Update display
+            document.getElementById('games-analyzed').textContent = gamesAnalyzed;
+            document.getElementById('predictions-made').textContent = predictionsMade;
+            document.getElementById('correct-predictions').textContent = correctPredictions;
+            document.getElementById('accuracy').textContent = Math.round((correctPredictions / predictionsMade) * 100) + '%';
+
+            // Add to history
+            const historyList = document.getElementById('history-list');
+            const newItem = document.createElement('div');
+            newItem.className = 'history-item';
+            
+            let multiplierClass = 'low';
+            if (parseFloat(result) >= 2.0 && parseFloat(result) < 5.0) multiplierClass = 'medium';
+            else if (parseFloat(result) >= 5.0) multiplierClass = 'high';
+            
+            newItem.innerHTML = `
+                <span>#${gamesAnalyzed}</span>
+                <span class="multiplier ${multiplierClass}">${result}x</span>
+                <span style="font-size: 0.8rem; opacity: 0.7;">Just now</span>
+            `;
+            
+            historyList.insertBefore(newItem, historyList.firstChild);
+            
+            // Keep only last 5 items
+            while (historyList.children.length > 5) {
+                historyList.removeChild(historyList.lastChild);
+            }
+
+            // Generate new prediction
+            setTimeout(generateNewPrediction, 1500);
+        }
+
+        // Auto-generate new predictions every 30 seconds
+        setInterval(generateNewPrediction, 30000);
+    </script>
+</body>
+</html>
